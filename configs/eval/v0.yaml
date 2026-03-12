@@ -1,0 +1,30 @@
+# Evaluation configuration — v0
+
+version: "eval-v0"
+
+checkpoint_dir: "checkpoints/125m-v0"
+tokenizer_dir: "tokenizer/openandarax-v0"
+
+# Benchmarks to run
+tasks:
+  - name: "hellaswag"
+    num_fewshot: 0
+  - name: "arc_easy"
+    num_fewshot: 0
+  - name: "piqa"
+    num_fewshot: 0
+  - name: "winogrande"
+    num_fewshot: 0
+
+# Held-out perplexity on a reserved data split
+perplexity:
+  enabled: true
+  held_out_shards: 2  # Last N shards reserved for eval
+
+# Output
+output_dir: "eval/results"
+
+# Regression thresholds (populated after first release)
+# regressions:
+#   hellaswag: 0.25
+#   arc_easy: 0.22

@@ -1,0 +1,22 @@
+# Model architecture — 125M parameters
+# GPT-2 Small equivalent with modern improvements.
+
+version: "model-125m"
+
+architecture: "transformer-lm"
+vocab_size: 32768
+n_layers: 12
+n_heads: 12
+d_model: 768
+d_ff: 3072          # 4 * d_model
+max_seq_len: 1024
+dropout: 0.0         # No dropout for pretraining (standard practice)
+
+# Modern architecture choices
+normalization: "rmsnorm"        # Pre-norm with RMSNorm
+positional_encoding: "rope"     # Rotary positional embeddings
+activation: "swiglu"            # SwiGLU in FFN
+rope_theta: 10000.0
+
+# Weight initialization
+init_std: 0.02

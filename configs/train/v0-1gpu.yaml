@@ -1,0 +1,47 @@
+# Training configuration — v0, single GPU
+# Reference config for NVIDIA RTX 3060 6 GB.
+
+version: "recipe-v0"
+
+model_config: "configs/model/125m.yaml"
+tokenizer_dir: "tokenizer/openandarax-v0"
+data_dir: "data/tokenized"
+
+# Optimization
+optimizer:
+  type: "adamw"
+  lr: 6.0e-4
+  betas: [0.9, 0.95]
+  weight_decay: 0.1
+  eps: 1.0e-8
+
+scheduler:
+  type: "cosine"
+  warmup_steps: 2000
+  min_lr: 6.0e-5         # 10% of peak LR
+
+# Batch size
+micro_batch_size: 8       # Sequences per forward pass
+gradient_accumulation: 8  # Effective batch = 64 sequences
+seq_length: 1024          # Context window
+
+# Precision
+precision: "bfloat16"     # or "fp16" if bfloat16 not supported
+gradient_checkpointing: true
+
+# Duration
+max_tokens: 2_500_000_000  # ~2.5B tokens (Chinchilla-optimal for 125M)
+
+# Checkpointing
+checkpoint:
+  output_dir: "checkpoints/125m-v0"
+  save_every_steps: 1000
+  keep_last_n: 3          # Keep only last N checkpoints to save disk
+
+# Logging
+logging:
+  log_every_steps: 10
+  log_file: "checkpoints/125m-v0/training_log.jsonl"
+
+# Reproducibility
+seed: 42

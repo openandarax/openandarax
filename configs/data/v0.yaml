@@ -1,0 +1,42 @@
+# Data pipeline configuration — v0
+# Sources to include in the training corpus.
+
+version: "data-v0"
+
+sources:
+  wikipedia:
+    enabled: true
+    language: "en"
+    dump: "latest"  # or a specific date like "20260301"
+    license: "CC-BY-SA-3.0"
+    module: "openandarax.data.sources.wikipedia"
+
+  gutenberg:
+    enabled: true
+    license: "Public Domain"
+    module: "openandarax.data.sources.gutenberg"
+
+# Pipeline settings
+pipeline:
+  # Minimum document length in characters after cleaning
+  min_doc_length: 200
+
+  # Language detection confidence threshold (fasttext)
+  lang_confidence: 0.7
+
+  # Near-dedup MinHash settings
+  dedup:
+    num_perm: 128
+    threshold: 0.8
+
+  # Output shard size (approximate, in documents per shard)
+  shard_size: 50000
+
+# Output directories (relative to repo root)
+output:
+  raw: "data/raw"
+  extracted: "data/extracted"
+  cleaned: "data/cleaned"
+  filtered: "data/filtered"
+  deduped: "data/deduped"
+  processed: "data/processed"

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data artifacts (built by pipeline, not tracked in git)
+data/raw/
+data/extracted/
+data/cleaned/
+data/filtered/
+data/deduped/
+data/processed/
+data/tokenized/
+
+# Training artifacts
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+training_log.jsonl
+
+# Tokenizer artifacts (built, not tracked)
+tokenizer/openandarax-*/
+
+# Eval results (generated)
+eval/results/
+
+# Misc
+*.log
+.env

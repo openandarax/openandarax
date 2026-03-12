@@ -1,0 +1,27 @@
+# Tokenizer configuration — v0
+# Byte-level BPE tokenizer trained on the v0 corpus.
+
+version: "tok-v0"
+
+algorithm: "bpe"
+vocab_size: 32768
+
+special_tokens:
+  - "<|endoftext|>"
+  - "<|padding|>"
+
+# Training data: random sample from processed corpus
+training:
+  # Sample size in bytes for tokenizer training
+  sample_bytes: 2_000_000_000  # ~2 GB
+  seed: 37
+
+# Output
+output_dir: "tokenizer/openandarax-v0"
+
+# Encoding settings for corpus tokenization
+encoding:
+  input_dir: "data/processed"
+  output_dir: "data/tokenized"
+  shard_size: 100_000_000  # tokens per binary shard
+  dtype: "uint16"
