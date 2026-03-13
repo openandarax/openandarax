@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 OpenAndarax Contributors
+# This file is part of OpenAndarax — https://github.com/openandarax/openandarax
+# ---------------------------------------------------------------------------
 """Tests for shared utilities."""
 
 import tempfile
@@ -24,3 +28,6 @@ def test_manifest_roundtrip(tmp_path):
     loaded = read_manifest(manifest_path)
     assert len(loaded["shards"]) == 2
     assert loaded["shards"][0]["filename"] == "shard-000.jsonl.zst"
+# ---------------------------------------------------------------------------
+# End of test_utils.py
+# ---------------------------------------------------------------------------

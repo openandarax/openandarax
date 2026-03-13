@@ -1,4 +1,4 @@
-# Data Card — OpenAndarax v0
+# Data Card - OpenAndarax v0
 
 ## Overview
 
@@ -17,11 +17,11 @@ This document describes the training corpus used by OpenAndarax v0.
 
 Each source passes through the following stages:
 
-1. **Download** — Fetch raw data from official mirrors
-2. **Extract** — Parse source format into plain text JSONL
-3. **Clean** — Normalize unicode, strip markup and boilerplate
-4. **Filter** — Language detection, minimum length, quality heuristics
-5. **Dedup** — Exact and near-duplicate removal across all sources
+1. **Download** - Fetch raw data from official mirrors
+2. **Extract** - Parse source format into plain text JSONL
+3. **Clean** - Normalize unicode, strip markup and boilerplate
+4. **Filter** - Language detection, minimum length, quality heuristics
+5. **Dedup** - Exact and near-duplicate removal across all sources
 
 ## Schema
 

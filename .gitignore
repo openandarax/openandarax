@@ -54,3 +54,14 @@ eval/results/
 # Misc
 *.log
 .env
+plan/
+
+# Copilot and agent customization files
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/agents/
+.github/skills/
+.copilot/
+.agents/
+.claude/

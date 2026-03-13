@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 OpenAndarax Contributors
+# This file is part of OpenAndarax — https://github.com/openandarax/openandarax
+# ---------------------------------------------------------------------------
 """Smoke tests for the data pipeline."""
 
 
@@ -16,3 +20,6 @@ def test_jsonl_schema():
     required_fields = {"text", "source", "license", "id"}
     sample = {"text": "Hello world.", "source": "test", "license": "CC0", "id": "test-001"}
     assert required_fields.issubset(sample.keys())
+# ---------------------------------------------------------------------------
+# End of test_data_pipeline.py
+# ---------------------------------------------------------------------------

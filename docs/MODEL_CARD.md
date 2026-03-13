@@ -1,4 +1,4 @@
-# Model Card — OpenAndarax 125M v0
+# Model Card - OpenAndarax 125M v0
 
 ## Overview
 

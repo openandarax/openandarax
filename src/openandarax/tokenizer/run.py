@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 OpenAndarax Contributors
+# This file is part of OpenAndarax — https://github.com/openandarax/openandarax
+# ---------------------------------------------------------------------------
 """Tokenizer training and encoding entry point."""
 
 import sys
@@ -21,3 +25,6 @@ if __name__ == "__main__":
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
     sys.exit(run(args.config))
+# ---------------------------------------------------------------------------
+# End of run.py
+# ---------------------------------------------------------------------------

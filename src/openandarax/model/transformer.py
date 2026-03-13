@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 OpenAndarax Contributors
+# This file is part of OpenAndarax — https://github.com/openandarax/openandarax
+# ---------------------------------------------------------------------------
 """Transformer language model — pure PyTorch implementation."""
 
 from dataclasses import dataclass
@@ -23,3 +27,6 @@ class ModelConfig:
 # - SwiGLU feed-forward block
 # - Transformer block (attention + FFN + residual + norm)
 # - Full model: embedding + N blocks + final norm + LM head
+# ---------------------------------------------------------------------------
+# End of transformer.py
+# ---------------------------------------------------------------------------

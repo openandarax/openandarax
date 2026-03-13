@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 OpenAndarax Contributors
+# This file is part of OpenAndarax — https://github.com/openandarax/openandarax
+# ---------------------------------------------------------------------------
 """Verify checksums of all built artifacts against their manifests."""
 
 from pathlib import Path
@@ -33,3 +37,6 @@ def run() -> int:
     else:
         print("\nChecksum verification FAILED.")
     return 0 if ok else 1
+# ---------------------------------------------------------------------------
+# End of verify.py
+# ---------------------------------------------------------------------------
